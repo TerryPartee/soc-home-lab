@@ -1,6 +1,7 @@
 # Day 1: Windows Event Logs (4624 and 4625)
 
 **Date:** 2026-12-08 (events reviewed are from 2026-11-22)
+
 **Lab:** DC01 (Windows Server domain controller, terrylab.local) with Wazuh
 
 ## What I did
@@ -13,8 +14,8 @@ Simulated failed logins on DC01 at the console, then opened Event Viewer > Windo
 - Logon type: 2 (interactive, at the console)
 - Subject (who initiated the attempts): TERRYLAB\Administrator
 - Account that failed to log on: administrator
-- Failure reason / status: Unknown user or bad password
-- Source network address: none ("-"), which is consistent with a local console logon
+- Failure reason: Unknown user name or bad password (Status 0xC000006D, Sub Status 0xC000006A = valid username, wrong password)
+- Source network address: ::1 (IPv6 localhost), workstation DC01, so the attempts came from the server itself
 
 ## My conclusion
 - Eight failed interactive logons (4625, logon type 2) occurred on DC01 in under 3 minutes and ended in an account lockout.
