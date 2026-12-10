@@ -13,7 +13,7 @@ Simulated failed logins on DC01 at the console, then opened Event Viewer > Windo
 - A 4624 (successful logon) at 6:11:46 PM, 45 seconds after the last failure
 - Logon type: 2 (interactive, at the console)
 - Subject (who initiated the attempts): TERRYLAB\Administrator
-- Account that failed to log on: administrator
+- Account that failed to log on: testuser (corrected on [Day 2](day-02-wazuh-vs-event-viewer.md); I first wrote administrator, which is the Subject)
 - Failure reason: Unknown user name or bad password (Status 0xC000006D, Sub Status 0xC000006A = valid username, wrong password)
 - Source network address: ::1 (IPv6 localhost), workstation DC01, so the attempts came from the server itself
 
